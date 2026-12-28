@@ -164,8 +164,20 @@ const prog=document.getElementById('prog');
 addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
 
 // reveals
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.14,rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+function revealNow(el){el.classList.add('in');}
+function sweep(){
+  document.querySelectorAll('.reveal:not(.in)').forEach(el=>{
+    const r=el.getBoundingClientRect();
+    if(r.top < innerHeight - 40 && r.bottom > -80) revealNow(el);
+  });
+}
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){revealNow(e.target);io.unobserve(e.target);}}),{threshold:0,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+addEventListener('scroll',sweep,{passive:true});
+addEventListener('load',()=>{sweep();setTimeout(sweep,600);setTimeout(sweep,1800);});
+sweep();
 
 // counters
 const co=new IntersectionObserver(es=>es.forEach(e=>{
