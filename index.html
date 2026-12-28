@@ -11,55 +11,48 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
 img{display:block;max-width:100%}
-#ember{position:fixed;inset:0;z-index:80;background:#07070b;transition:opacity .7s ease,visibility .7s}
-#ember.done{opacity:0;visibility:hidden;pointer-events:none}
-#ember canvas{width:100%;height:100%;display:block}
-#ember .brand{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:-.03em;font-size:20px;color:#e9e6ff;opacity:.9}
 .progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));z-index:60}
 .bar{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:50;backdrop-filter:blur(12px);background:rgba(7,7,11,.5);border-bottom:1px solid rgba(255,255,255,.05)}
 .bar b{font-size:14px}.bar a{color:var(--ink);text-decoration:none;font-size:12px;padding:8px 12px;border:1px solid var(--line);border-radius:999px}
 .wrap{max-width:560px;margin:0 auto;padding:0 20px}
-.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:84px 0 30px;overflow:hidden}
+.hero{min-height:78vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:80px 0 26px;overflow:hidden}
 .glow{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:.5}
-.g1{width:320px;height:320px;background:#3b2fd0;top:-80px;right:-110px}
-.g2{width:260px;height:260px;background:#0d7a58;bottom:-90px;left:-110px}
+.g1{width:320px;height:320px;background:#3b2fd0;top:-90px;right:-110px}
+.g2{width:250px;height:250px;background:#0d7a58;bottom:-90px;left:-110px}
 .pill{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2);border:1px solid #1d4a3a;background:#0c211a;padding:7px 11px;border-radius:999px}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--acc2);animation:pulse 2.2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(75,227,164,.5)}70%{box-shadow:0 0 0 10px rgba(75,227,164,0)}100%{box-shadow:0 0 0 0 rgba(75,227,164,0)}}
-h1{font-size:clamp(40px,11vw,56px);line-height:1;letter-spacing:-.04em;margin:18px 0 14px;font-weight:850}
-h1 span{display:inline-block;opacity:0;transform:translateY(18px) scale(.98);filter:blur(8px);animation:land .9s cubic-bezier(.2,.75,.2,1) forwards}
-h1 span:nth-child(2){animation-delay:.12s}h1 span:nth-child(3){animation-delay:.24s}
+h1{font-size:clamp(38px,10.5vw,54px);line-height:1.02;letter-spacing:-.04em;margin:18px 0 14px;font-weight:850}
+h1 span{display:inline-block;opacity:0;transform:translateY(16px);filter:blur(6px);animation:land .8s cubic-bezier(.2,.75,.2,1) forwards}
+h1 span:nth-child(2){animation-delay:.1s}h1 span:nth-child(3){animation-delay:.2s}
 @keyframes land{to{opacity:1;transform:none;filter:none}}
 h1 em{font-style:normal;background:linear-gradient(92deg,var(--acc),#b7a9ff 55%,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:var(--dim);max-width:34ch;opacity:0;animation:land .9s .34s forwards}
-.cta{display:flex;gap:10px;margin-top:22px;opacity:0;animation:land .9s .46s forwards}
+.lead{color:var(--dim);max-width:34ch;opacity:0;animation:land .8s .3s forwards}
+.cta{display:flex;gap:10px;margin-top:22px;opacity:0;animation:land .8s .42s forwards}
 .btn{flex:1;text-align:center;padding:14px 18px;border-radius:12px;font-weight:650;font-size:14px;text-decoration:none;transition:transform .18s}
 .btn:active{transform:scale(.97)}
 .btn.p{background:var(--acc);color:#fff;box-shadow:0 12px 34px -14px var(--acc)}
 .btn.g{border:1px solid var(--line);color:var(--ink)}
-.cue{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#55556a}
-.cue i{display:block;width:1px;height:24px;margin:8px auto 0;background:linear-gradient(#55556a,transparent);animation:drop 1.9s infinite}
-@keyframes drop{0%,100%{transform:scaleY(.25);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-block:1px solid var(--line)}
+/* 3d stage */
+.stagewrap{position:relative;margin:6px 0 4px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0b0b12}
+#room{width:100%;height:340px;display:block;touch-action:none}
+.stagewrap .hud{position:absolute;left:12px;bottom:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#b9b9c9;background:rgba(7,7,11,.6);border:1px solid rgba(255,255,255,.12);padding:6px 10px;border-radius:999px;pointer-events:none}
+.stagewrap .fallback{position:absolute;inset:0;display:none}
+.stagewrap.nogl .fallback{display:block}
+.stagewrap.nogl #room{display:none}
+.stagewrap .fallback img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-block:1px solid var(--line);margin-top:14px}
 .stats div{background:var(--bg);padding:16px 8px;text-align:center}
 .stats b{display:block;font-size:25px;letter-spacing:-.03em}.stats span{font-size:11px;color:#77778c}
-section{padding:44px 0 8px}
+section{padding:40px 0 6px}
 .eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#77778c;margin:0 0 6px}
-h2{font-size:25px;letter-spacing:-.02em;margin:0 0 20px;font-weight:750}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+h2{font-size:25px;letter-spacing:-.02em;margin:0 0 18px;font-weight:750}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
-/* play section */
-.stage{position:relative;height:330px;display:flex;align-items:center;justify-content:center;perspective:900px;margin-bottom:8px;touch-action:pan-y}
-.obj{position:relative;width:220px;height:280px;transform-style:preserve-3d;transition:transform .12s linear;will-change:transform}
-.face{position:absolute;inset:0;border-radius:22px;border:1px solid rgba(255,255,255,.14);overflow:hidden;background:#12121b;box-shadow:0 30px 60px -30px rgba(0,0,0,.9);backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.face img{width:100%;height:100%;object-fit:cover;opacity:.92}
-.face .sheen{position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.22),transparent 45%);mix-blend-mode:screen;opacity:.5}
-.face.back{transform:rotateY(180deg)}
-.hint{text-align:center;color:#77778c;font-size:12px;margin:0 0 10px}
-.swatches{display:flex;gap:10px;justify-content:center;margin-bottom:26px}
-.sw{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:transform .18s,border-color .18s}
-.sw:active{transform:scale(.9)}
-.sw.on{border-color:#fff}
+/* portrait slot */
+.portrait{display:flex;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.portrait .ph{width:76px;height:76px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:-.02em;color:#cfc6ff;background:radial-gradient(120% 120% at 30% 20%,#241b4d,#12121c 70%);border:1px solid #2b2b40}
+.portrait p{margin:0;color:var(--dim);font-size:13.5px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:16px;transition:transform .25s ease,border-color .25s}
 .card:active{border-color:#3a3a52}
 .shot{position:relative;overflow:hidden;background:#0d0d14}
@@ -77,13 +70,12 @@ h2{font-size:25px;letter-spacing:-.02em;margin:0 0 20px;font-weight:750}
 .plain{height:110px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#b7a9ff;background:radial-gradient(120% 120% at 20% 0%,#221a44,#12121c 70%)}
 .exp{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid var(--line);font-size:14px}
 .exp span{color:#77778c;font-size:12px;text-align:right}
-footer{padding:32px 0 60px;color:#77778c;font-size:13px}
+footer{padding:30px 0 60px;color:#77778c;font-size:13px}
 footer a{color:var(--acc2);text-decoration:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}h1 span{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 span{opacity:1;transform:none;filter:none}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div id="ember"><canvas id="cv"></canvas><div class="brand">M. Elazazy</div></div>
 <div class="progress" id="prog"></div>
 <div class="bar"><b>M. Elazazy</b><a href="#work">Work</a></div>
 
@@ -93,27 +85,32 @@ footer a{color:var(--acc2);text-decoration:none}
     <span class="pill"><span class="dot"></span>Open to freelance</span>
     <h1><span>I build</span> <span><em>AI automation</em></span> <span>and apps.</span></h1>
     <p class="lead">Python systems that take repetitive work off a business, and Flutter apps when the job needs one. Cairo, Egypt.</p>
-    <div class="cta"><a class="btn p" href="#work">See the work</a><a class="btn g" href="https://github.com/Mohamed-El3zazy">GitHub</a></div>
+    <div class="cta"><a class="btn p" href="#room-section">Look inside Odiva</a><a class="btn g" href="https://github.com/Mohamed-El3zazy">GitHub</a></div>
   </div>
-  <div class="cue">Scroll<i></i></div>
 </header>
 
-<div class="stats">
-  <div><b data-count="6">0</b><span>projects</span></div>
-  <div><b data-count="2">0</b><span>live systems</span></div>
-  <div><b data-count="4">0</b><span>trainings</span></div>
-</div>
-
 <main class="wrap" id="work">
+  <section id="room-section">
+    <p class="eyebrow">Odiva · live 3D</p>
+    <h2>A room you can turn</h2>
+    <div class="stagewrap" id="stagewrap">
+      <canvas id="room"></canvas>
+      <div class="fallback"><img src="img_odiva.jpg" alt="Odiva design document"></div>
+      <span class="hud">Drag to look around</span>
+    </div>
+    <div class="stats">
+      <div><b data-count="6">0</b><span>projects</span></div>
+      <div><b data-count="2">0</b><span>live systems</span></div>
+      <div><b data-count="4">0</b><span>trainings</span></div>
+    </div>
+  </section>
+
   <section>
-    <p class="eyebrow">Try it</p>
-    <h2>Spin it, recolour it</h2>
-    <div class="stage" id="stage"><div class="obj" id="obj">
-      <div class="face front"><img src="img_pos.jpg" alt="Azazy Print dashboard"><span class="sheen"></span></div>
-      <div class="face back"><div class="plain" style="height:100%;border-radius:22px">Live in a real shop</div></div>
-    </div></div>
-    <p class="hint">Drag to turn · tap a colour</p>
-    <div class="swatches" id="sw"></div>
+    <p class="eyebrow">Who you are hiring</p>
+    <div class="portrait reveal">
+      <div class="ph">ME</div>
+      <p>Photo slot reserved. His portrait goes here once he sends one and approves how it is used, with the reveal animation on top of it.</p>
+    </div>
   </section>
 
   <section>
@@ -135,33 +132,6 @@ footer a{color:var(--acc2);text-decoration:none}
 </footer>
 
 <script>
-/* ---------- ember intro: canvas only, no assets ---------- */
-(function(){
-  var c=document.getElementById('cv'),x=c.getContext('2d'),w,h,parts=[],t0=performance.now(),done=false;
-  function size(){w=c.width=Math.min(innerWidth,900);h=c.height=innerHeight;}
-  size();addEventListener('resize',size,{passive:true});
-  for(var i=0;i<70;i++)parts.push({x:Math.random()*w,y:h*(.5+Math.random()*.5),r:1+Math.random()*2.4,v:.6+Math.random()*1.8,o:Math.random()});
-  function frame(now){
-    var el=now-t0;
-    x.clearRect(0,0,w,h);
-    var g=x.createRadialGradient(w/2,h*.62,10,w/2,h*.62,h*.7);
-    g.addColorStop(0,'rgba(124,108,255,'+(0.22*Math.max(0,1-el/1400))+')');
-    g.addColorStop(1,'rgba(7,7,11,0)');
-    x.fillStyle=g;x.fillRect(0,0,w,h);
-    parts.forEach(function(p){
-      p.y-=p.v*(1+el/900);
-      if(p.y<-10){p.y=h+10;p.x=Math.random()*w;}
-      x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);
-      x.fillStyle='rgba('+(180+Math.floor(p.o*60))+','+(150+Math.floor(p.o*90))+',255,'+(0.55*Math.max(0,1-el/1500))+')';
-      x.fill();
-    });
-    if(el<1500){requestAnimationFrame(frame);}
-    else if(!done){done=true;document.getElementById('ember').classList.add('done');}
-  }
-  requestAnimationFrame(frame);
-  setTimeout(function(){if(!done){done=true;document.getElementById('ember').classList.add('done');}},2000);
-})();
-
 /* ---------- content ---------- */
 const P=[
  {t:"Azazy Print — POS & inventory",r:"Live in a real shop",live:1,img:"img_pos.jpg",
@@ -172,7 +142,7 @@ const P=[
   more:"A 10-step session flow where the student writes and seals their own answer before any AI help unlocks, with parent links and weekly summaries. React front end, Fastify API, PostgreSQL with row-level security.",tags:["React","Fastify","PostgreSQL"]},
  {t:"Odiva",r:"Graduation project · six-person team",live:0,img:"img_odiva.jpg",
   d:"Room scanning with a phone camera, a 2D plan, an editable 3D model, then design and execution sheets.",
-  more:"Capture a room from three phone-camera positions, review the measurements, then work with an editable 3D model through interior design to execution sheets and quantities. Flutter app, backend services and an AI processing pipeline. Image is a page from the team's design document.",tags:["Flutter","Computer vision","3D"]},
+  more:"Capture a room from three phone-camera positions, review the measurements, then work with an editable 3D model through interior design to execution sheets and quantities. Flutter app, backend services and an AI processing pipeline. The room above is a low-poly reconstruction of the kind of interior Odiva models.",tags:["Flutter","Computer vision","3D"]},
  {t:"Facial Expression Classification",r:"University deep-learning project",live:0,img:null,
   d:"EfficientNetB0 on RAF-DB reaching 72.95%, with baseline and from-scratch models compared against it.",
   more:"Several approaches trained and evaluated on RAF-DB; the best was EfficientNetB0 at 72.95%, with a baseline and a from-scratch model compared against it to show where the data sets the ceiling.",tags:["Python","EfficientNetB0","RAF-DB"]},
@@ -187,7 +157,7 @@ const E=[["DEPI — Digital Egypt Pioneers Initiative","ML engineering intern"],
 const cards=document.getElementById('cards');
 P.forEach((p,i)=>{
   const el=document.createElement('article');el.className='card reveal';
-  el.innerHTML=(p.img?`<div class="shot"><img src="${p.img}" alt="${p.t}" loading="${i>1?'lazy':'eager'}">${p.live?'<span class="tag live">Live</span>':''}</div>`:`<div class="plain">${p.t.split('—')[0].trim()}</div>`)
+  el.innerHTML=(p.img?`<div class="shot"><img src="${p.img}" alt="${p.t}" loading="lazy">${p.live?'<span class="tag live">Live</span>':''}</div>`:`<div class="plain">${p.t.split('—')[0].trim()}</div>`)
    +`<div class="pad"><h3>${p.t}</h3><p class="role">${p.r}</p><p class="d">${p.d}</p><div class="chips">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div><div class="more">${p.more}</div><button class="toggle">More</button></div>`;
   cards.appendChild(el);
   const b=el.querySelector('.toggle'),m=el.querySelector('.more');
@@ -196,55 +166,122 @@ P.forEach((p,i)=>{
 const exp=document.getElementById('exp');
 E.forEach(([a,b])=>{const d=document.createElement('div');d.className='exp reveal';d.innerHTML=`<b>${a}</b><span>${b}</span>`;exp.appendChild(d);});
 
-/* ---------- reveals ---------- */
-function sweep(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight-40&&r.bottom>-80)el.classList.add('in');});}
-addEventListener('scroll',sweep,{passive:true});addEventListener('load',()=>{sweep();setTimeout(sweep,600);setTimeout(sweep,1800);});sweep();
-
-/* ---------- progress + parallax ---------- */
+/* ---------- reveals + progress + parallax ---------- */
+function sweep(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight-30&&r.bottom>-60)el.classList.add('in');});}
+addEventListener('scroll',sweep,{passive:true});addEventListener('load',()=>{sweep();setTimeout(sweep,500);});sweep();
 const prog=document.getElementById('prog');let tick=false;
 addEventListener('scroll',()=>{
   const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
-  if(tick)return;tick=true;
-  requestAnimationFrame(()=>{
-    document.querySelectorAll('.shot img').forEach(img=>{
-      const r=img.getBoundingClientRect();
-      if(r.bottom<0||r.top>innerHeight)return;
-      img.style.transform='scale(1.06) translateY('+(((r.top+r.height/2-innerHeight/2)/innerHeight)*-18).toFixed(1)+'px)';
-    });
-    tick=false;
-  });
+  if(tick)return;tick=true;requestAnimationFrame(()=>{
+    document.querySelectorAll('.shot img').forEach(img=>{const r=img.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+      img.style.transform='scale(1.06) translateY('+(((r.top+r.height/2-innerHeight/2)/innerHeight)*-16).toFixed(1)+'px)';});
+    tick=false;});
 },{passive:true});
-
-/* ---------- interactive object ---------- */
-(function(){
-  const obj=document.getElementById('obj'),stage=document.getElementById('stage');
-  let rx=-8,ry=14,drag=false,lx=0,ly=0,vx=0;
-  function apply(){obj.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)';}
-  apply();
-  stage.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;stage.setPointerCapture(e.pointerId);});
-  stage.addEventListener('pointermove',e=>{
-    if(!drag)return;
-    const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;
-    ry+=dx*.55;rx-=dy*.35;rx=Math.max(-28,Math.min(28,rx));vx=dx*.12;apply();
-  });
-  stage.addEventListener('pointerup',()=>{drag=false;});
-  stage.addEventListener('pointercancel',()=>{drag=false;});
-  (function idle(){if(!drag&&Math.abs(vx)>.05){ry+=vx;vx*=.95;apply();}requestAnimationFrame(idle);})();
-  const cols=[['#7c6cff','#4be3a4'],['#ff8a4c','#ffd166'],['#38bdf8','#a78bfa'],['#f472b6','#facc15']];
-  const sw=document.getElementById('sw');
-  cols.forEach((c,i)=>{
-    const b=document.createElement('button');b.className='sw'+(i===0?' on':'');b.style.background='linear-gradient(135deg,'+c[0]+','+c[1]+')';
-    b.addEventListener('click',()=>{
-      document.querySelectorAll('.sw').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-      document.documentElement.style.setProperty('--acc',c[0]);document.documentElement.style.setProperty('--acc2',c[1]);
-    });
-    sw.appendChild(b);
-  });
-})();
-
-/* ---------- counters ---------- */
 const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.count;let n=0;const t=setInterval(()=>{n++;el.textContent=n;if(n>=to)clearInterval(t);},90);co.unobserve(el);}),{threshold:.6});
 document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+
+/* ---------- three.js room, lazy ---------- */
+(function(){
+  const wrap=document.getElementById('stagewrap'), canvas=document.getElementById('room');
+  let started=false;
+  function fail(){wrap.classList.add('nogl');}
+  function start(){
+    if(started)return;started=true;
+    import('./three.module.min.js').then(THREE=>{
+      let renderer;
+      try{
+        renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'low-power'});
+      }catch(e){return fail();}
+      renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));
+      const scene=new THREE.Scene();
+      scene.background=new THREE.Color(0x0b0b12);
+      scene.fog=new THREE.Fog(0x0b0b12,9,20);
+      const camera=new THREE.PerspectiveCamera(46,1,.1,60);
+      // lights
+      scene.add(new THREE.HemisphereLight(0xcfd6ff,0x1a1a24,1.1));
+      const key=new THREE.DirectionalLight(0xffffff,1.5);key.position.set(3.5,5,2.5);scene.add(key);
+      const warm=new THREE.PointLight(0xffb27a,1.6,9,2);warm.position.set(-2.4,2.2,1.6);scene.add(warm);
+      // materials (cheap, no textures)
+      const M=(c,r=.85)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:.05});
+      const floorM=M(0x2a2438), wallM=M(0x1b1b26), sofaM=M(0x4b3f7a), woodM=M(0x6b4a33), rugM=M(0x35284f), lightM=new THREE.MeshStandardMaterial({color:0xfff2d8,emissive:0xffd9a0,emissiveIntensity:1.4,roughness:.4});
+      const box=(w,h,d,mat,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);scene.add(m);return m;};
+      // room shell
+      const floor=new THREE.Mesh(new THREE.PlaneGeometry(9,9),floorM);floor.rotation.x=-Math.PI/2;scene.add(floor);
+      const wallA=new THREE.Mesh(new THREE.PlaneGeometry(9,3.2),wallM);wallA.position.set(0,1.6,-4.5);scene.add(wallA);
+      const wallB=new THREE.Mesh(new THREE.PlaneGeometry(9,3.2),wallM);wallB.rotation.y=Math.PI/2;wallB.position.set(-4.5,1.6,0);scene.add(wallB);
+      // rug
+      const rug=new THREE.Mesh(new THREE.PlaneGeometry(4.4,3),rugM);rug.rotation.x=-Math.PI/2;rug.position.set(.2,.01,.4);scene.add(rug);
+      // sofa
+      box(2.9,.55,1.1,sofaM,0,.28,-1.9);
+      box(2.9,.85,.28,sofaM,0,.75,-2.42);
+      box(.28,.62,1.1,sofaM,-1.45,.62,-1.9);
+      box(.28,.62,1.1,sofaM,1.45,.62,-1.9);
+      box(1.2,.22,.9,M(0x5f52a0),-.6,.62,-1.85);
+      box(1.2,.22,.9,M(0x5f52a0),.65,.62,-1.85);
+      // coffee table
+      box(1.7,.09,.85,woodM,.1,.42,-.15);
+      [[-.72,-.15],[.72,-.15],[-.72,.15],[.72,.15]].forEach(([x,z])=>box(.07,.42,.07,woodM,x+.1,.21,z-.15));
+      // lamp
+      const stem=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1.5,8),M(0x2b2b38));stem.position.set(-1.9,.75,-.5);scene.add(stem);
+      const shade=new THREE.Mesh(new THREE.ConeGeometry(.26,.3,12,1,true),lightM);shade.position.set(-1.9,1.55,-.5);scene.add(shade);
+      const base=new THREE.Mesh(new THREE.CylinderGeometry(.18,.22,.06,12),M(0x2b2b38));base.position.set(-1.9,.03,-.5);scene.add(base);
+      // window
+      const win=new THREE.Mesh(new THREE.PlaneGeometry(2.2,1.5),new THREE.MeshStandardMaterial({color:0x7fa8ff,emissive:0x4466bb,emissiveIntensity:.8,roughness:.3}));
+      win.position.set(1.9,1.8,-4.46);scene.add(win);
+      box(2.36,.08,.06,M(0x2b2b38),1.9,2.58,-4.44);box(2.36,.08,.06,M(0x2b2b38),1.9,1.02,-4.44);
+      // picture frames
+      [[-.9,2.0],[.1,2.0]].forEach(([x,y])=>{const f=box(.9,.62,.05,M(0x30303f),x,y,-4.45);const art=new THREE.Mesh(new THREE.PlaneGeometry(.78,.5),M(0x6c5ce7,.9));art.position.set(x,y,-4.41);scene.add(art);});
+      // plant
+      const pot=new THREE.Mesh(new THREE.CylinderGeometry(.2,.16,.34,10),M(0x7a5b46));pot.position.set(-3.6,.17,-3.4);scene.add(pot);
+      const leaves=new THREE.Mesh(new THREE.IcosahedronGeometry(.42,0),M(0x2f7d5b,.9));leaves.position.set(-3.6,.66,-3.4);scene.add(leaves);
+      // camera orbit
+      let az=0.6, pol=1.16, dist=6.4, targetY=1.05, drag=false, lx=0, ly=0, vAz=0, auto=true;
+      function place(){
+        const x=dist*Math.sin(pol)*Math.sin(az), y=dist*Math.cos(pol)+targetY, z=dist*Math.sin(pol)*Math.cos(az);
+        camera.position.set(x,y,z);camera.lookAt(0,targetY,-.6);
+      }
+      function resize(){
+        const w=canvas.clientWidth||wrap.clientWidth, h=canvas.clientHeight||340;
+        renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();draw();
+      }
+      function draw(){renderer.render(scene,camera);}
+      canvas.addEventListener('pointerdown',e=>{drag=true;auto=false;lx=e.clientX;ly=e.clientY;canvas.setPointerCapture(e.pointerId);});
+      canvas.addEventListener('pointermove',e=>{
+        if(!drag)return;
+        const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;
+        az-=dx*.006;pol=Math.max(.55,Math.min(1.42,pol-dy*.004));vAz=-dx*.0008;place();draw();
+      });
+      canvas.addEventListener('pointerup',()=>{drag=false;});
+      canvas.addEventListener('pointercancel',()=>{drag=false;});
+      canvas.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(3.6,Math.min(9,dist+e.deltaY*.003));place();draw();},{passive:false});
+      let pinch=0;
+      canvas.addEventListener('touchmove',e=>{
+        if(e.touches.length===2){
+          const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+          if(pinch)dist=Math.max(3.6,Math.min(9,dist-(d-pinch)*.01));
+          pinch=d;place();draw();
+        }
+      },{passive:true});
+      canvas.addEventListener('touchend',()=>{pinch=0;});
+      place();resize();
+      addEventListener('resize',resize,{passive:true});
+      // gentle idle rotation, stops once he touches it
+      let last=performance.now();
+      (function loop(now){
+        requestAnimationFrame(loop);
+        if(!auto)return;
+        if(now-last<33)return; last=now;
+        az+=0.0022;place();draw();
+      })(performance.now());
+    }).catch(fail);
+  }
+  // start only when near the viewport, and never block first paint
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){start();io.disconnect();}}),{rootMargin:'300px'});
+    io.observe(wrap);
+  }else{setTimeout(start,1200);}
+  addEventListener('load',()=>setTimeout(()=>{if(!started)start();},2500));
+})();
 </script>
 </body>
 </html>
