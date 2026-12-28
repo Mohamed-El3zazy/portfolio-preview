@@ -50,9 +50,19 @@ h2{font-size:25px;letter-spacing:-.02em;margin:0 0 18px;font-weight:750}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 /* portrait slot */
-.portrait{display:flex;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
-.portrait .ph{width:76px;height:76px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:-.02em;color:#cfc6ff;background:radial-gradient(120% 120% at 30% 20%,#241b4d,#12121c 70%);border:1px solid #2b2b40}
-.portrait p{margin:0;color:var(--dim);font-size:13.5px}
+.mecard{display:grid;grid-template-columns:118px 1fr;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;align-items:center}
+.mephoto{position:relative;border-radius:14px;overflow:hidden;border:1px solid #2b2b40;aspect-ratio:3/4;background:#15151f}
+.mephoto img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:saturate(.95) contrast(1.02)}
+.mefade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,11,0) 55%,rgba(7,7,11,.55))}
+.metext h3{margin:0 0 4px;font-size:17px}
+.metext p{margin:0 0 8px;color:var(--dim);font-size:13.5px}
+.metext .meline a{color:var(--acc2);text-decoration:none;font-weight:650;font-size:13.5px}
+.offers{display:grid;gap:12px;margin-bottom:16px}
+.offer{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 15px}
+.offer b{display:block;font-size:15.5px}
+.offer .price{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc2);margin:3px 0 8px}
+.offer p{margin:0;color:var(--dim);font-size:13.5px}
+.bigcta{display:block;text-align:center;padding:15px;border-radius:14px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;font-size:15px;box-shadow:0 16px 40px -20px var(--acc)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:16px;transition:transform .25s ease,border-color .25s}
 .card:active{border-color:#3a3a52}
 .shot{position:relative;overflow:hidden;background:#0d0d14}
@@ -107,14 +117,27 @@ footer a{color:var(--acc2);text-decoration:none}
 
   <section>
     <p class="eyebrow">Who you are hiring</p>
-    <div class="portrait reveal">
-      <div class="ph">ME</div>
-      <p>Photo slot reserved. His portrait goes here once he sends one and approves how it is used, with the reveal animation on top of it.</p>
+    <div class="mecard reveal">
+      <div class="mephoto"><img src="img_me.jpg" alt="Mohamed Elazazy" loading="lazy"><span class="mefade"></span></div>
+      <div class="metext">
+        <h3>Mohamed Elazazy</h3>
+        <p>I build the systems, then hand them over working. Based in Cairo, in my own shop most days.</p>
+        <p class="meline"><a href="mailto:medo.el3zazy@gmail.com">Message me</a></p>
+      </div>
     </div>
   </section>
 
   <section>
-    <p class="eyebrow">Selected work</p>
+    <p class="eyebrow">What I can build for you</p>
+    <h2>Fixed price, agreed first</h2>
+    <div class="offers">
+      <div class="offer reveal"><b>Automation workflow</b><span class="price">from $10 · 2 days</span><p>Two apps connected, one trigger, one action. A form that sends a message, a sheet that fills itself, orders synced.</p></div>
+      <div class="offer reveal"><b>Flutter app</b><span class="price">from $100</span><p>A real app with screens, login and a backend, built from your idea or your existing design.</p></div>
+      <div class="offer reveal"><b>Custom system or integration</b><span class="price">quoted per job</span><p>POS and inventory, print pricing, payment or API integrations. I scope it, quote it, and you approve before anything starts.</p></div>
+    </div>
+    <a class="bigcta" href="mailto:medo.el3zazy@gmail.com?subject=Project%20enquiry">Tell me what you need →</a>
+
+    <p class="eyebrow" style="margin-top:34px">Selected work</p>
     <h2>Things that actually run</h2>
     <div id="cards"></div>
   </section>
