@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b10">
+<title>Mohamed Elazazy — I build apps and AI products that ship</title>
+<style>
+:root{--bg:#0b0b10;--panel:#13131b;--line:#23232f;--ink:#f3f3f7;--dim:#a3a3b4;--acc:#6f5cff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body.ar{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+img{display:block;max-width:100%}
+.wrap{max-width:620px;margin:0 auto;padding:0 20px}
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:rgba(11,11,16,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top b{font-size:14px}
+.lang{border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:6px 12px;font-size:12px}
+section{padding:44px 0}
+h1{font-size:clamp(30px,8.4vw,44px);line-height:1.08;letter-spacing:-.03em;margin:0 0 14px;font-weight:800}
+h1 span{color:var(--acc)}
+h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px;font-weight:750}
+.sub{color:var(--dim);margin:0 0 22px;font-size:15px}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#7a7a90;margin:0 0 8px}
+.cta{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;padding:15px 22px;border-radius:12px;font-weight:700;font-size:15px}
+.hero{padding-top:96px;padding-bottom:26px}
+.proof{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
+.proof img{width:100%}
+.proof figcaption{padding:12px 14px;font-size:13px;color:var(--dim);border-top:1px solid var(--line)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:16px}
+.nums div{background:var(--panel);padding:14px 8px;text-align:center}
+.nums b{display:block;font-size:20px}
+.nums span{font-size:11px;color:#7a7a90}
+.case{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:16px;margin-bottom:14px}
+.case h3{margin:0 0 2px;font-size:17px}
+.case .role{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+.case dl{margin:0;font-size:14px}
+.case dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7a7a90;margin-top:10px}
+.case dd{margin:2px 0 0;color:#dcdce6}
+.case img{border-radius:10px;margin-top:12px;border:1px solid var(--line)}
+.case a{color:var(--acc);text-decoration:none;font-size:13px;display:inline-block;margin-top:10px}
+.demo{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:16px}
+.demo textarea{width:100%;min-height:84px;background:#0d0d14;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:12px;font:14px/1.5 inherit;resize:vertical}
+.demo button{margin-top:10px;background:var(--acc);border:0;color:#fff;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px}
+.demo .out{margin-top:12px;font-size:14px}
+.demo table{width:100%;border-collapse:collapse;font-size:13px}
+.demo td{border-top:1px solid var(--line);padding:7px 4px;color:#dcdce6}
+.demo td:first-child{color:#7a7a90;width:42%}
+.pkg{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:16px;margin-bottom:12px}
+.pkg h3{margin:0 0 4px;font-size:17px}
+.pkg .price{color:var(--acc);font-weight:700;font-size:14px}
+.pkg ul{margin:10px 0 0;padding-inline-start:18px;color:#dcdce6;font-size:14px}
+.pkg li{margin-bottom:4px}
+.steps{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:14px;color:#dcdce6}
+.step b{color:var(--acc)}
+.fears{display:grid;gap:10px;font-size:14px;color:#dcdce6}
+.fear{border-inline-start:2px solid var(--acc);padding-inline-start:12px}
+.final{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.final a.btn2{display:block;text-align:center;background:var(--acc);color:#fff;text-decoration:none;padding:14px;border-radius:12px;font-weight:700;margin-bottom:10px}
+.final input,.final textarea{width:100%;margin-top:8px;background:#0d0d14;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:12px;font:14px/1.5 inherit}
+.sticky{position:fixed;left:16px;right:16px;bottom:14px;z-index:45}
+.sticky a{display:block;text-align:center;background:var(--acc);color:#fff;text-decoration:none;padding:14px;border-radius:14px;font-weight:700;box-shadow:0 18px 40px -18px rgba(111,92,255,.9)}
+footer{padding:26px 0 90px;color:#7a7a90;font-size:13px}
+footer a{color:var(--acc);text-decoration:none}
+.ar .en{display:none}
+body:not(.ar) .arn{display:none}
+</style>
+</head>
+<body>
+<div class="top"><b>Mohamed Elazazy</b><button class="lang" id="langbtn">العربية</button></div>
+
+<div class="wrap">
+  <section class="hero">
+    <h1><span class="en">I build apps and AI products that <span>ship</span>, not demos.</span><span class="arn">أبني تطبيقات ومنتجات ذكاء اصطناعي <span>تشتغل فعلاً</span>، لا مجرد نماذج.</span></h1>
+    <p class="sub"><span class="en">For shop owners and founders who lose hours a day to work that should run itself. Cairo, Egypt.</span><span class="arn">لأصحاب المتاجر والمؤسسين الذين يخسرون ساعات يومياً في عمل يجب أن يعمل من نفسه. القاهرة، مصر.</span></p>
+    <a class="cta" href="#contact"><span class="en">Send me your problem</span><span class="arn">ابعتلي مشكلتك</span></a>
+  </section>
+
+  <section>
+    <p class="eyebrow"><span class="en">Proof, not promises</span><span class="arn">دليل، لا وعود</span></p>
+    <figure class="proof" style="margin:0">
+      <img src="img_pos.jpg" alt="Azazy Print dashboard">
+      <figcaption><span class="en">The system running his own shop right now: cashier, stock, online orders, print pricing, suppliers and expenses.</span><span class="arn">النظام الذي يدير متجره الآن: كاشير، مخزون، طلبات الموقع، تسعير طباعة، موردون ومصروفات.</span></figcaption>
+    </figure>
+    <div class="nums">
+      <div><b>2</b><span class="en">live systems</span><span class="arn">نظامان يعملان</span></div>
+      <div><b>6</b><span class="en">projects built</span><span class="arn">مشاريع مبنية</span></div>
+      <div><b>72.95%</b><span class="en">model accuracy</span><span class="arn">دقة الموديل</span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow"><span class="en">Three case studies</span><span class="arn">ثلاث حالات</span></p>
+    <h2><span class="en">What I built and what changed</span><span class="arn">ما بنيته وما تغيّر</span></h2>
+    <div class="case">
+      <h3>Azazy Print — POS & inventory</h3>
+      <p class="role"><span class="en">Built and running</span><span class="arn">مبني ويعمل</span></p>
+      <dl>
+        <dt><span class="en">Problem</span><span class="arn">المشكلة</span></dt><dd><span class="en">A stationery and print shop tracking stock, orders and print jobs by hand.</span><span class="arn">مكتبة وخدمات طباعة تتابع المخزون والطلبات والطباعة يدوياً.</span></dd>
+        <dt><span class="en">Solution</span><span class="arn">الحل</span></dt><dd><span class="en">One system for the cashier, stock, invoices, online orders, print pricing, suppliers and expenses.</span><span class="arn">نظام واحد للكاشير والمخزون والفواتير وطلبات الموقع وتسعير الطباعة والموردين والمصروفات.</span></dd>
+        <dt><span class="en">My role</span><span class="arn">دوري</span></dt><dd><span class="en">Everything: design, database, code, deployment, and daily use in the shop.</span><span class="arn">كل شيء: التصميم وقاعدة البيانات والكود والنشر، وأستخدمه يومياً في المتجر.</span></dd>
+        <dt><span class="en">Result</span><span class="arn">النتيجة</span></dt><dd><span class="en">Orders, stock and print jobs now live in one place instead of a notebook.</span><span class="arn">الطلبات والمخزون وأعمال الطباعة أصبحت في مكان واحد بدل دفتر ورقي.</span></dd>
+      </dl>
+      <img src="img_pos.jpg" alt="POS dashboard">
+    </div>
+    <div class="case">
+      <h3>Tathir — guided thinking app</h3>
+      <p class="role"><span class="en">Live · team project</span><span class="arn">يعمل · مشروع فريق</span></p>
+      <dl>
+        <dt><span class="en">Problem</span><span class="arn">المشكلة</span></dt><dd><span class="en">Students open an AI tool and get the answer before they think.</span><span class="arn">الطالب يفتح أداة ذكاء اصطناعي فيحصل على الجواب قبل أن يفكر.</span></dd>
+        <dt><span class="en">Solution</span><span class="arn">الحل</span></dt><dd><span class="en">A 10-step session where the student writes and seals an answer before any AI help unlocks, with parent summaries.</span><span class="arn">جلسة من 10 خطوات يكتب فيها الطالب جوابه ويقفله قبل أن يُفتح له أي مساعدة، مع ملخصات لولي الأمر.</span></dd>
+        <dt><span class="en">My role</span><span class="arn">دوري</span></dt><dd><span class="en">Part of the team that built it: React front end, Fastify API, PostgreSQL with row-level security.</span><span class="arn">جزء من الفريق الذي بناه: واجهة React وواجهة برمجية Fastify وقاعدة PostgreSQL بصلاحيات صفوف.</span></dd>
+        <dt><span class="en">Result</span><span class="arn">النتيجة</span></dt><dd><span class="en">Live at tathir.vercel.app and usable end to end.</span><span class="arn">يعمل على tathir.vercel.app وقابل للاستخدام من البداية للنهاية.</span></dd>
+      </dl>
+      <a href="https://tathir.vercel.app" target="_blank" rel="noopener">tathir.vercel.app →</a>
+    </div>
+    <div class="case">
+      <h3>Odiva — 3D room twin</h3>
+      <p class="role"><span class="en">Graduation project · six-person team</span><span class="arn">مشروع تخرج · فريق من ستة</span></p>
+      <dl>
+        <dt><span class="en">Problem</span><span class="arn">المشكلة</span></dt><dd><span class="en">Measuring and finishing an apartment needs a site visit and manual drawings.</span><span class="arn">قياس وتشطيب شقة يحتاج زيارة ومخططات يدوية.</span></dd>
+        <dt><span class="en">Solution</span><span class="arn">الحل</span></dt><dd><span class="en">Scan a room with a phone camera, review a 2D plan and an editable 3D model, then go through to design and execution sheets.</span><span class="arn">تصوير الغرفة بكاميرا الهاتف، ثم مخطط ثنائي الأبعاد وموديل ثلاثي الأبعاد قابل للتعديل، ثم التصميم وجداول التنفيذ.</span></dd>
+        <dt><span class="en">My role</span><span class="arn">دوري</span></dt><dd><span class="en">Member of the six-person team; the project's design document is mine to show.</span><span class="arn">عضو في فريق من ستة؛ ملف التصميم المرفق من عمل الفريق.</span></dd>
+        <dt><span class="en">Result</span><span class="arn">النتيجة</span></dt><dd><span class="en">A working prototype and a full UI/UX and architecture document.</span><span class="arn">نموذج أولي يعمل وملف تصميم ومعمارية كامل.</span></dd>
+      </dl>
+      <img src="img_odiva.jpg" alt="Odiva design document">
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow"><span class="en">Try it yourself</span><span class="arn">جرّبه بنفسك</span></p>
+    <h2><span class="en">Paste a customer message, get an order</span><span class="arn">الصق رسالة عميل، واحصل على طلب</span></h2>
+    <p class="sub"><span class="en">This is the parsing step I wire into automations. It runs here, in your browser, with no signup.</span><span class="arn">هذه خطوة التحليل التي أركّبها داخل الأتمتة. تعمل هنا في متصفحك بدون تسجيل.</span></p>
+    <div class="demo">
+      <textarea id="msg">عايز 2 كشكول 60 ورقة و 3 أقلام جاف أزرق، التوصيل للمعادي</textarea>
+      <button id="run"><span class="en">Turn it into an order</span><span class="arn">حوّلها إلى طلب</span></button>
+      <div class="out" id="out"></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow"><span class="en">Services</span><span class="arn">الخدمات</span></p>
+    <h2><span class="en">Three ways to work with me</span><span class="arn">ثلاث طرق للعمل معي</span></h2>
+    <div class="pkg"><h3><span class="en">Automation workflow</span><span class="arn">أتمتة سير عمل</span></h3><p class="price"><span class="en">from $10 · 2 days</span><span class="arn">من 10$ · يومان</span></p>
+      <ul><li><span class="en">Two apps connected, one trigger, one action</span><span class="arn">ربط تطبيقين، مشغّل واحد، إجراء واحد</span></li><li><span class="en">Tested on your real data before handover</span><span class="arn">يُختبر على بياناتك قبل التسليم</span></li><li><span class="en">The workflow file is yours</span><span class="arn">ملف الأتمتة ملكك</span></li></ul></div>
+    <div class="pkg"><h3><span class="en">Flutter app</span><span class="arn">تطبيق فلاتر</span></h3><p class="price"><span class="en">from $100</span><span class="arn">من 100$</span></p>
+      <ul><li><span class="en">Screens, login, backend</span><span class="arn">شاشات، تسجيل دخول، خدمة خلفية</span></li><li><span class="en">Built from your idea or your design</span><span class="arn">من فكرتك أو تصميمك</span></li><li><span class="en">Delivered with the source code</span><span class="arn">يُسلّم مع الكود المصدري</span></li></ul></div>
+    <div class="pkg"><h3><span class="en">Custom system</span><span class="arn">نظام مخصص</span></h3><p class="price"><span class="en">quoted per job</span><span class="arn">بسعر يُحدد لكل مشروع</span></p>
+      <ul><li><span class="en">POS, inventory, payments, API integrations</span><span class="arn">نقاط بيع، مخزون، مدفوعات، ربط واجهات</span></li><li><span class="en">Scoped and priced before anything starts</span><span class="arn">يُحدد النطاق والسعر قبل البدء</span></li><li><span class="en">Handover with a written guide</span><span class="arn">تسليم مع دليل مكتوب</span></li></ul></div>
+  </section>
+
+  <section>
+    <p class="eyebrow"><span class="en">How I work</span><span class="arn">كيف أعمل</span></p>
+    <div class="steps">
+      <div class="step"><b>1</b><span><span class="en">A short call: what hurts, what it costs you per week.</span><span class="arn">مكالمة قصيرة: ما يؤلمك، وكم يكلفك أسبوعياً.</span></span></div>
+      <div class="step"><b>2</b><span><span class="en">A prototype of the real thing, not a slide.</span><span class="arn">نموذج حقيقي يعمل، لا عرض تقديمي.</span></span></div>
+      <div class="step"><b>3</b><span><span class="en">I build it, you see it working as it goes.</span><span class="arn">أبنيه، وتراه يعمل أولاً بأول.</span></span></div>
+      <div class="step"><b>4</b><span><span class="en">Delivery with the code and a written guide, then support.</span><span class="arn">تسليم مع الكود ودليل مكتوب، ثم دعم.</span></span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow"><span class="en">No surprises</span><span class="arn">بدون مفاجآت</span></p>
+    <div class="fears">
+      <div class="fear"><span class="en"><b>The code is yours.</b> Full source and ownership on delivery.</span><span class="arn"><b>الكود ملكك.</b> الكود المصدري والملكية عند التسليم.</span></div>
+      <div class="fear"><span class="en"><b>Revisions included.</b> A revision round in every package.</span><span class="arn"><b>التعديلات مشمولة.</b> جولة تعديل في كل باقة.</span></div>
+      <div class="fear"><span class="en"><b>Staged payment.</b> Nothing is paid in full up front.</span><span class="arn"><b>دفع على مراحل.</b> لا يُدفع كامل المبلغ مقدماً.</span></div>
+      <div class="fear"><span class="en"><b>Support after delivery.</b> You are not left with a system you cannot run.</span><span class="arn"><b>دعم بعد التسليم.</b> لن تبقى مع نظام لا تعرف تشغيله.</span></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="final">
+      <h2 style="font-size:20px"><span class="en">What problem is eating your time?</span><span class="arn">ما المشكلة التي تأكل وقتك؟</span></h2>
+      <p class="sub" style="margin-bottom:14px"><span class="en">One question, one answer. I reply myself.</span><span class="arn">سؤال واحد وجواب واحد. أنا من يرد.</span></p>
+      <a class="btn2" href="mailto:medo.el3zazy@gmail.com?subject=Problem%20I%20want%20solved">medo.el3zazy@gmail.com</a>
+      <input id="q" placeholder="What is eating your time? / ما المشكلة التي تأكل وقتك؟">
+      <textarea id="qd" placeholder="A sentence or two is enough / سطر أو سطران يكفيان"></textarea>
+      <a class="btn2" id="send" href="#" style="margin-top:12px">Send</a>
+    </div>
+  </section>
+</div>
+
+<div class="sticky"><a href="#contact"><span class="en">Send me your problem</span><span class="arn">ابعتلي مشكلتك</span></a></div>
+
+<footer class="wrap">
+  <p>Mohamed Elazazy · Cairo · <a href="https://github.com/Mohamed-El3zazy">GitHub</a> · <a href="https://tathir.vercel.app">Tathir</a></p>
+</footer>
+
+<script>
+// language
+var btn=document.getElementById('langbtn'), body=document.body;
+btn.addEventListener('click',function(){
+  body.classList.toggle('ar');
+  var ar=body.classList.contains('ar');
+  document.documentElement.lang=ar?'ar':'en';
+  document.documentElement.dir=ar?'rtl':'ltr';
+  btn.textContent=ar?'English':'العربية';
+});
+
+// contact form -> mailto with the answer inside
+document.getElementById('send').addEventListener('click',function(e){
+  e.preventDefault();
+  var q=document.getElementById('q').value.trim(), d=document.getElementById('qd').value.trim();
+  var subject='Problem: '+(q||'from your site');
+  location.href='mailto:medo.el3zazy@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(d||q);
+});
+
+// the demo: parse an Arabic/English order message into a structured order
+document.getElementById('run').addEventListener('click',function(){
+  var txt=document.getElementById('msg').value||'';
+  var out=document.getElementById('out');
+  // quantities + items
+  var items=[];
+  var re=/(\d+)\s*([^\d،,\.]+)/g, m;
+  while((m=re.exec(txt))!==null){
+    var name=m[2].replace(/\s+(و|and)\s+/g,' ').trim();
+    if(name.length>1) items.push({qty:parseInt(m[1],10),name:name});
+  }
+  // fallback: no numbers -> one line item
+  if(!items.length){
+    var guess=txt.split(/[،,\n]/)[0].trim();
+    if(guess) items.push({qty:1,name:guess});
+  }
+  var city=null;
+  ['المعادي','مدينة نصر','الزقازيق','الجيزة','القاهرة','الاسكندرية','الإسكندرية','6 أكتوبر','الشيخ زايد'].forEach(function(c){if(txt.indexOf(c)>-1)city=c;});
+  var delivery=/توصيل|دليفري|delivery|شحن/.test(txt);
+  var rows='';
+  items.forEach(function(it,i){rows+='<tr><td>item '+(i+1)+'</td><td>'+it.qty+' × '+it.name+'</td></tr>';});
+  rows+='<tr><td>delivery</td><td>'+(delivery?'yes'+(city?' · '+city:''):'pickup')+'</td></tr>';
+  rows+='<tr><td>needs review</td><td>'+(items.length?'price and stock check':'message too vague')+'</td></tr>';
+  out.innerHTML='<p style="margin:0 0 8px;color:#a3a3b4">Structured order:</p><table>'+rows+'</table>';
+});
+</script>
+</body>
+</html>
