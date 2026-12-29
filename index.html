@@ -50,7 +50,13 @@ h2{font-size:25px;letter-spacing:-.02em;margin:0 0 18px;font-weight:750}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 /* portrait slot */
-.mecard{display:grid;grid-template-columns:118px 1fr;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;align-items:center}
+.heroshot{position:relative;margin-top:24px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#0e0e16;clip-path:inset(100% 0 0 0);animation:wipe 1.1s .55s cubic-bezier(.2,.75,.2,1) forwards}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+.heroshot img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;transform:scale(1.03);animation:zoom 2.4s .55s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hs-fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,11,0) 58%,rgba(7,7,11,.85) 96%)}
+.hs-cap{position:absolute;left:14px;bottom:12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d9d9e6}
+.mecard{display:block;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
 .mephoto{position:relative;border-radius:14px;overflow:hidden;border:1px solid #2b2b40;aspect-ratio:3/4;background:#15151f}
 .mephoto img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:saturate(.95) contrast(1.02)}
 .mefade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,11,0) 55%,rgba(7,7,11,.55))}
@@ -95,7 +101,8 @@ footer a{color:var(--acc2);text-decoration:none}
     <span class="pill"><span class="dot"></span>Open to freelance</span>
     <h1><span>I build</span> <span><em>AI automation</em></span> <span>and apps.</span></h1>
     <p class="lead">Python systems that take repetitive work off a business, and Flutter apps when the job needs one. Cairo, Egypt.</p>
-    <div class="cta"><a class="btn p" href="#room-section">Look inside Odiva</a><a class="btn g" href="https://github.com/Mohamed-El3zazy">GitHub</a></div>
+    <div class="cta"><a class="btn p" href="#room-section">Look inside Odiva</a><a class="btn g" href="mailto:medo.el3zazy@gmail.com?subject=Project%20enquiry">Message me</a></div>
+    <div class="heroshot"><img src="img_me.jpg" alt="Mohamed Elazazy" fetchpriority="high"><span class="hs-fade"></span><span class="hs-cap">Mohamed Elazazy · Cairo</span></div>
   </div>
 </header>
 
@@ -118,11 +125,11 @@ footer a{color:var(--acc2);text-decoration:none}
   <section>
     <p class="eyebrow">Who you are hiring</p>
     <div class="mecard reveal">
-      <div class="mephoto"><img src="img_me.jpg" alt="Mohamed Elazazy" loading="lazy"><span class="mefade"></span></div>
       <div class="metext">
         <h3>Mohamed Elazazy</h3>
         <p>I build the systems, then hand them over working. Based in Cairo, in my own shop most days.</p>
-        <p class="meline"><a href="mailto:medo.el3zazy@gmail.com">Message me</a></p>
+        <p>If something in your business is done by hand every day, that is the thing I remove.</p>
+        <p class="meline"><a href="mailto:medo.el3zazy@gmail.com">Message me →</a></p>
       </div>
     </div>
   </section>
