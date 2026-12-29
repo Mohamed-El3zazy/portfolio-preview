@@ -210,20 +210,21 @@ addEventListener('scroll',()=>{
 },{passive:true});
 const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.count;let n=0;const t=setInterval(()=>{n++;el.textContent=n;if(n>=to)clearInterval(t);},90);co.unobserve(el);}),{threshold:.6});
 document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
-
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from './GLTFLoader.js';
+import MeshoptDecoder from './MeshoptDecoder.js';
+import {RoomEnvironment} from './RoomEnvironment.js';
 /* ---------- three.js scene with licensed CC0 assets, lazy ---------- */
 (function(){
+  const T=THREE;
   const wrap=document.getElementById('stagewrap'), canvas=document.getElementById('room');
   let started=false;
   function fail(){wrap.classList.add('nogl');}
   function start(){
     if(started)return;started=true;
-    Promise.all([
-      import('three'),
-      import('./GLTFLoader.js'),
-      import('./MeshoptDecoder.js'),
-      import('./RoomEnvironment.js')
-    ]).then(([THREE,{GLTFLoader},{MeshoptDecoder},{RoomEnvironment}])=>{
+    Promise.resolve().then(()=>{
       let renderer;
       try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});}
       catch(e){return fail();}
