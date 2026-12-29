@@ -219,12 +219,21 @@ document.getElementById('run').addEventListener('click',function(){
     if(name.length>1) items.push({qty:parseInt(m[1],10),name:name});
   }
   // fallback: no numbers -> one line item
+  // merge unit words (60 ورقة) into the previous item
+  var units=['ورقة','صفحة','مل','كيس','علبة','قطعة'];
+  var merged=[];
+  items.forEach(function(it){
+    if(units.indexOf(it.name.trim())>-1 && merged.length){
+      merged[merged.length-1].name=merged[merged.length-1].name+' '+it.qty+' '+it.name;
+    } else merged.push(it);
+  });
+  items=merged;
   if(!items.length){
     var guess=txt.split(/[،,\n]/)[0].trim();
     if(guess) items.push({qty:1,name:guess});
   }
   var city=null;
-  ['المعادي','مدينة نصر','الزقازيق','الجيزة','القاهرة','الاسكندرية','الإسكندرية','6 أكتوبر','الشيخ زايد'].forEach(function(c){if(txt.indexOf(c)>-1)city=c;});
+  ['معادي','نصر','زقازيق','جيزة','قاهرة','سكندرية','أكتوبر','زايد','طنطا','منصورة'].forEach(function(c){if(txt.indexOf(c)>-1)city=c;});
   var delivery=/توصيل|دليفري|delivery|شحن/.test(txt);
   var rows='';
   items.forEach(function(it,i){rows+='<tr><td>item '+(i+1)+'</td><td>'+it.qty+' × '+it.name+'</td></tr>';});
