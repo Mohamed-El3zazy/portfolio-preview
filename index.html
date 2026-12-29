@@ -234,7 +234,7 @@ document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
       const day=new THREE.PointLight(0xbfd4ff,1.4,10,2);day.position.set(1.9,1.9,-3.6);scene.add(day);
       // materials (cheap, no textures)
       const M=(c,r=.85)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:.05});
-      const floorM=M(0x342c46), wallM=M(0x22222f), sofaM=M(0x4b3f7a), woodM=M(0x6b4a33), rugM=M(0x35284f), lightM=new THREE.MeshStandardMaterial({color:0xfff2d8,emissive:0xffd9a0,emissiveIntensity:1.4,roughness:.4});
+      const floorM=M(0x3a3140,.9), wallM=M(0x2a2733,.95), sofaM=M(0x4b3f7a), woodM=M(0x6b4a33), rugM=M(0x35284f), lightM=new THREE.MeshStandardMaterial({color:0xfff2d8,emissive:0xffd9a0,emissiveIntensity:1.4,roughness:.4});
       const box=(w,h,d,mat,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);scene.add(m);return m;};
       // room shell
       const floor=new THREE.Mesh(new THREE.PlaneGeometry(9,9),floorM);floor.rotation.x=-Math.PI/2;scene.add(floor);
@@ -242,6 +242,12 @@ document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
       const wallB=new THREE.Mesh(new THREE.PlaneGeometry(9,3.2),wallM);wallB.rotation.y=Math.PI/2;wallB.position.set(-4.5,1.6,0);scene.add(wallB);
       // rug
       const rug=new THREE.Mesh(new THREE.PlaneGeometry(4.4,3),rugM);rug.rotation.x=-Math.PI/2;rug.position.set(.2,.01,.4);scene.add(rug);
+      // ceiling + baseboards + shelf
+      const ceil=new THREE.Mesh(new THREE.PlaneGeometry(9,9),M(0x1d1b24,.95));ceil.rotation.x=Math.PI/2;ceil.position.y=3.2;scene.add(ceil);
+      box(9,.1,.05,M(0x1a1820),0,.06,-4.44);box(.05,.1,9,M(0x1a1820),-4.44,.06,0);
+      box(.9,1.5,.32,M(0x3b3244),-3.9,.75,-2.2);
+      [.5,1.0,1.5].forEach(h=>box(.86,.05,.3,M(0x2a2434),-3.9,h,-2.2));
+      for(let i=0;i<6;i++)box(.08,.26,.22,M(0x7d6f9c),-4.15+ (i%3)*.22,.68+Math.floor(i/3)*.5,-2.15);
       // sofa
       box(2.9,.55,1.1,sofaM,0,.28,-1.9);
       box(2.9,.85,.28,sofaM,0,.75,-2.42);
@@ -266,7 +272,7 @@ document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
       const pot=new THREE.Mesh(new THREE.CylinderGeometry(.2,.16,.34,10),M(0x7a5b46));pot.position.set(-3.6,.17,-3.4);scene.add(pot);
       const leaves=new THREE.Mesh(new THREE.IcosahedronGeometry(.42,0),M(0x2f7d5b,.9));leaves.position.set(-3.6,.66,-3.4);scene.add(leaves);
       // camera orbit
-      let az=0.42, pol=1.24, dist=5.9, targetY=1.18, drag=false, lx=0, ly=0, vAz=0, auto=true, touched=false;
+      let az=0.30, pol=1.42, dist=4.6, targetY=1.30, drag=false, lx=0, ly=0, vAz=0, auto=true, touched=false;
       function place(){
         const x=dist*Math.sin(pol)*Math.sin(az), y=dist*Math.cos(pol)+targetY, z=dist*Math.sin(pol)*Math.cos(az);
         camera.position.set(x,y,z);camera.lookAt(0,targetY,-.6);
@@ -304,9 +310,9 @@ document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
           raf=false;
           const r=wrap.getBoundingClientRect();
           const p=1-Math.min(1,Math.max(0,(r.top+r.height*0.5-innerHeight*0.5)/(innerHeight*0.95)));
-          az=0.42+(p-0.5)*1.15;
-          pol=1.30-p*0.18;
-          dist=6.3-p*1.1;
+          az=0.30+(p-0.5)*1.25;
+          pol=1.44-p*0.20;
+          dist=4.9-p*0.9;
           place();draw();
         });
       }
