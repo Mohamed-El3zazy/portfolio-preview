@@ -161,6 +161,7 @@ footer a{color:var(--acc2);text-decoration:none}
   <p><a href="https://github.com/Mohamed-El3zazy">github.com/Mohamed-El3zazy</a></p>
 </footer>
 
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
 <script>
 /* ---------- content ---------- */
 const P=[
@@ -210,129 +211,91 @@ addEventListener('scroll',()=>{
 const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.count;let n=0;const t=setInterval(()=>{n++;el.textContent=n;if(n>=to)clearInterval(t);},90);co.unobserve(el);}),{threshold:.6});
 document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
 
-/* ---------- three.js room, lazy ---------- */
+/* ---------- three.js scene with licensed CC0 assets, lazy ---------- */
 (function(){
   const wrap=document.getElementById('stagewrap'), canvas=document.getElementById('room');
   let started=false;
   function fail(){wrap.classList.add('nogl');}
   function start(){
     if(started)return;started=true;
-    import('./three.module.min.js').then(THREE=>{
+    Promise.all([
+      import('three'),
+      import('./GLTFLoader.js'),
+      import('./MeshoptDecoder.js'),
+      import('./RoomEnvironment.js')
+    ]).then(([THREE,{GLTFLoader},{MeshoptDecoder},{RoomEnvironment}])=>{
       let renderer;
-      try{
-        renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'low-power'});
-      }catch(e){return fail();}
-      renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));
+      try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});}
+      catch(e){return fail();}
+      renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.75));
+      renderer.toneMapping=THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure=1.05;
+      renderer.outputColorSpace=THREE.SRGBColorSpace;
       const scene=new THREE.Scene();
-      scene.background=new THREE.Color(0x0b0b12);
-      scene.fog=new THREE.Fog(0x0b0b12,9,20);
-      const camera=new THREE.PerspectiveCamera(46,1,.1,60);
-      // lights
-      scene.add(new THREE.HemisphereLight(0xdfe6ff,0x14141c,1.25));scene.add(new THREE.AmbientLight(0x3a3a55,0.5));
-      const key=new THREE.DirectionalLight(0xfff2e2,1.9);key.position.set(3.5,5.5,2.2);scene.add(key);
-      const warm=new THREE.PointLight(0xffb27a,2.6,9,2);warm.position.set(-1.9,1.5,-.5);scene.add(warm);
-      const day=new THREE.PointLight(0xbfd4ff,1.4,10,2);day.position.set(1.9,1.9,-3.6);scene.add(day);
-      // materials (cheap, no textures)
-      const M=(c,r=.85)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:.05});
-      const floorM=M(0x3a3140,.9), wallM=M(0x2a2733,.95), sofaM=M(0x4b3f7a), woodM=M(0x6b4a33), rugM=M(0x35284f), lightM=new THREE.MeshStandardMaterial({color:0xfff2d8,emissive:0xffd9a0,emissiveIntensity:1.4,roughness:.4});
-      const box=(w,h,d,mat,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);scene.add(m);return m;};
-      // room shell
-      const floor=new THREE.Mesh(new THREE.PlaneGeometry(9,9),floorM);floor.rotation.x=-Math.PI/2;scene.add(floor);
-      const wallA=new THREE.Mesh(new THREE.PlaneGeometry(9,3.2),wallM);wallA.position.set(0,1.6,-4.5);scene.add(wallA);
-      const wallB=new THREE.Mesh(new THREE.PlaneGeometry(9,3.2),wallM);wallB.rotation.y=Math.PI/2;wallB.position.set(-4.5,1.6,0);scene.add(wallB);
-      // rug
-      const rug=new THREE.Mesh(new THREE.PlaneGeometry(4.4,3),rugM);rug.rotation.x=-Math.PI/2;rug.position.set(.2,.01,.4);scene.add(rug);
-      // ceiling + baseboards + shelf
-      const ceil=new THREE.Mesh(new THREE.PlaneGeometry(9,9),M(0x1d1b24,.95));ceil.rotation.x=Math.PI/2;ceil.position.y=3.2;scene.add(ceil);
-      box(9,.1,.05,M(0x1a1820),0,.06,-4.44);box(.05,.1,9,M(0x1a1820),-4.44,.06,0);
-      box(.9,1.5,.32,M(0x3b3244),-3.9,.75,-2.2);
-      [.5,1.0,1.5].forEach(h=>box(.86,.05,.3,M(0x2a2434),-3.9,h,-2.2));
-      for(let i=0;i<6;i++)box(.08,.26,.22,M(0x7d6f9c),-4.15+ (i%3)*.22,.68+Math.floor(i/3)*.5,-2.15);
-      // sofa
-      box(2.9,.55,1.1,sofaM,0,.28,-1.9);
-      box(2.9,.85,.28,sofaM,0,.75,-2.42);
-      box(.28,.62,1.1,sofaM,-1.45,.62,-1.9);
-      box(.28,.62,1.1,sofaM,1.45,.62,-1.9);
-      box(1.2,.22,.9,M(0x5f52a0),-.6,.62,-1.85);
-      box(1.2,.22,.9,M(0x5f52a0),.65,.62,-1.85);
-      // coffee table
-      box(1.7,.09,.85,woodM,.1,.42,-.15);
-      [[-.72,-.15],[.72,-.15],[-.72,.15],[.72,.15]].forEach(([x,z])=>box(.07,.42,.07,woodM,x+.1,.21,z-.15));
-      // lamp
-      const stem=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1.5,8),M(0x2b2b38));stem.position.set(-1.9,.75,-.5);scene.add(stem);
-      const shade=new THREE.Mesh(new THREE.ConeGeometry(.26,.3,12,1,true),lightM);shade.position.set(-1.9,1.55,-.5);scene.add(shade);
-      const base=new THREE.Mesh(new THREE.CylinderGeometry(.18,.22,.06,12),M(0x2b2b38));base.position.set(-1.9,.03,-.5);scene.add(base);
-      // window
-      const win=new THREE.Mesh(new THREE.PlaneGeometry(2.2,1.5),new THREE.MeshStandardMaterial({color:0xa8c6ff,emissive:0x2f4f8f,emissiveIntensity:.55,roughness:.25}));
-      win.position.set(1.9,1.8,-4.46);scene.add(win);
-      box(2.36,.08,.06,M(0x2b2b38),1.9,2.58,-4.44);box(2.36,.08,.06,M(0x2b2b38),1.9,1.02,-4.44);box(.06,1.6,.06,M(0x2b2b38),1.9,1.8,-4.44);box(2.36,.06,.06,M(0x2b2b38),1.9,1.8,-4.44);
-      // picture frames
-      [[-.9,2.0],[.1,2.0]].forEach(([x,y])=>{const f=box(.9,.62,.05,M(0x30303f),x,y,-4.45);const art=new THREE.Mesh(new THREE.PlaneGeometry(.78,.5),M(0x6c5ce7,.9));art.position.set(x,y,-4.41);scene.add(art);});
-      // plant
-      const pot=new THREE.Mesh(new THREE.CylinderGeometry(.2,.16,.34,10),M(0x7a5b46));pot.position.set(-3.6,.17,-3.4);scene.add(pot);
-      const leaves=new THREE.Mesh(new THREE.IcosahedronGeometry(.42,0),M(0x2f7d5b,.9));leaves.position.set(-3.6,.66,-3.4);scene.add(leaves);
-      // camera orbit
-      let az=0.30, pol=1.42, dist=4.6, targetY=1.30, drag=false, lx=0, ly=0, vAz=0, auto=true, touched=false;
-      function place(){
-        const x=dist*Math.sin(pol)*Math.sin(az), y=dist*Math.cos(pol)+targetY, z=dist*Math.sin(pol)*Math.cos(az);
-        camera.position.set(x,y,z);camera.lookAt(0,targetY,-.6);
+      const camera=new THREE.PerspectiveCamera(42,1,.1,60);
+      const pmrem=new THREE.PMREMGenerator(renderer);
+      scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+      scene.background=new THREE.Color(0x0a0a11);
+      // studio floor + back wall, deliberately plain so the furniture carries it
+      const floorMat=new THREE.MeshStandardMaterial({color:0x2b2634,roughness:.62,metalness:.05});
+      const floor=new THREE.Mesh(new THREE.CircleGeometry(7,48),floorMat);
+      floor.rotation.x=-Math.PI/2;scene.add(floor);
+      const wallMat=new THREE.MeshStandardMaterial({color:0x1e1c26,roughness:.9});
+      const wall=new THREE.Mesh(new THREE.PlaneGeometry(16,8),wallMat);wall.position.set(0,4,-3.2);scene.add(wall);
+      const key=new THREE.DirectionalLight(0xfff0e0,2.2);key.position.set(3,5,3);scene.add(key);
+      const rim=new THREE.DirectionalLight(0x9fb4ff,1.2);rim.position.set(-4,3,-2);scene.add(rim);
+      const loader=new GLTFLoader();loader.setMeshoptDecoder(MeshoptDecoder);
+      let ready=0;
+      function place(gltf,pos,rotY,scale){
+        const o=gltf.scene;o.position.set(...pos);o.rotation.y=rotY||0;if(scale)o.scale.setScalar(scale);
+        scene.add(o);ready++;draw();
       }
-      function resize(){
-        const w=canvas.clientWidth||wrap.clientWidth, h=canvas.clientHeight||340;
-        renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();draw();
+      loader.load('./sofa.glb',g=>place(g,[0,0,-.6],Math.PI,1.0),undefined,e=>{});
+      loader.load('./table.glb',g=>place(g,[0,0,1.15],0,1.0),undefined,e=>{});
+      let az=0.26,pol=1.36,dist=5.4,targetY=1.05,drag=false,lx=0,ly=0,touched=false;
+      function placeCam(){
+        const x=dist*Math.sin(pol)*Math.sin(az),y=dist*Math.cos(pol)+targetY,z=dist*Math.sin(pol)*Math.cos(az);
+        camera.position.set(x,y,z);camera.lookAt(0,targetY+.35,0);
       }
       function draw(){renderer.render(scene,camera);}
-      canvas.addEventListener('pointerdown',e=>{drag=true;auto=false;touched=true;lx=e.clientX;ly=e.clientY;canvas.setPointerCapture(e.pointerId);});
+      function resize(){
+        const w=canvas.clientWidth||wrap.clientWidth,h=canvas.clientHeight||340;
+        renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();draw();
+      }
+      canvas.addEventListener('pointerdown',e=>{drag=true;touched=true;lx=e.clientX;ly=e.clientY;canvas.setPointerCapture(e.pointerId);});
       canvas.addEventListener('pointermove',e=>{
         if(!drag)return;
         const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;
-        az-=dx*.006;pol=Math.max(.55,Math.min(1.42,pol-dy*.004));vAz=-dx*.0008;place();draw();
+        az-=dx*.006;pol=Math.max(.5,Math.min(1.42,pol-dy*.004));placeCam();draw();
       });
       canvas.addEventListener('pointerup',()=>{drag=false;});
       canvas.addEventListener('pointercancel',()=>{drag=false;});
-      canvas.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(3.6,Math.min(9,dist+e.deltaY*.003));place();draw();},{passive:false});
+      canvas.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(3.2,Math.min(8,dist+e.deltaY*.003));placeCam();draw();},{passive:false});
       let pinch=0;
       canvas.addEventListener('touchmove',e=>{
         if(e.touches.length===2){
           const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-          if(pinch)dist=Math.max(3.6,Math.min(9,dist-(d-pinch)*.01));
-          pinch=d;place();draw();
+          if(pinch)dist=Math.max(3.2,Math.min(8,dist-(d-pinch)*.01));
+          pinch=d;placeCam();draw();
         }
       },{passive:true});
       canvas.addEventListener('touchend',()=>{pinch=0;});
-      place();resize();
+      placeCam();resize();
       addEventListener('resize',resize,{passive:true});
-      // scroll drives the camera until he touches it
       let raf=false;
-      function onScroll(){
-        if(raf||touched)return; raf=true;
-        requestAnimationFrame(()=>{
-          raf=false;
+      addEventListener('scroll',()=>{
+        if(raf||touched)return;raf=true;
+        requestAnimationFrame(()=>{raf=false;
           const r=wrap.getBoundingClientRect();
-          const p=1-Math.min(1,Math.max(0,(r.top+r.height*0.5-innerHeight*0.5)/(innerHeight*0.95)));
-          az=0.30+(p-0.5)*1.25;
-          pol=1.44-p*0.20;
-          dist=4.9-p*0.9;
-          place();draw();
-        });
-      }
-      addEventListener('scroll',onScroll,{passive:true});
-      onScroll();
-      // faint idle sway while nothing is happening
-      let last=performance.now();
-      (function loop(now){
-        requestAnimationFrame(loop);
-        if(!auto||touched||now-last<40)return; last=now;
-        az+=0.0016;place();draw();
-      })(performance.now());
+          const p=1-Math.min(1,Math.max(0,(r.top+r.height*.5-innerHeight*.5)/(innerHeight*.95)));
+          az=0.26+(p-0.5)*1.0;pol=1.40-p*0.16;dist=5.9-p*1.2;placeCam();draw();});
+      },{passive:true});
     }).catch(fail);
   }
-  // start only when near the viewport, and never block first paint
   if('IntersectionObserver' in window){
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){start();io.disconnect();}}),{rootMargin:'40px'});
     io.observe(wrap);
   }else{setTimeout(start,1200);}
-  addEventListener('load',()=>setTimeout(()=>{if(!started)start();},2500));
 })();
 </script>
 </body>
