@@ -42,13 +42,17 @@ h2{font:600 25px/1.2 var(--serif);letter-spacing:-.015em;margin:0}
 /* figures */
 figure{margin:0}
 figure img{width:100%;border:1px solid var(--rule);background:#fff}
+figure.tall{max-height:430px;overflow:hidden;position:relative;border:1px solid var(--rule);background:#fff}
+figure.tall img{border:0;display:block}
+figure.tall:after{content:'';position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(180deg,rgba(247,243,234,0),rgba(247,243,234,.95))}
+figure.tall figcaption{position:relative;z-index:2;background:var(--paper)}
 figcaption{font:400 12.5px/1.5 var(--sans);color:var(--muted);margin-top:8px;padding-left:2px}
 figcaption b{color:var(--ink);font-weight:600}
 /* numbers strip */
-.nums{display:flex;gap:26px;padding:16px 0 4px;font-family:var(--mono)}
+.nums{display:flex;gap:16px;padding:16px 0 4px;font-family:var(--mono)}
 .nums div{flex:1}
-.nums b{display:block;font:600 20px/1.1 var(--mono);letter-spacing:-.02em}
-.nums span{font-size:11px;color:var(--muted);letter-spacing:.04em}
+.nums b{display:block;font:600 18px/1.15 var(--mono);letter-spacing:-.02em}
+.nums span{display:block;margin-top:3px;font-size:10.5px;line-height:1.25;color:var(--muted);letter-spacing:.02em}
 /* case study */
 .case{padding:24px 0 6px;border-top:1px solid var(--rule)}
 .case:first-of-type{border-top:0;padding-top:0}
@@ -96,9 +100,6 @@ figcaption b{color:var(--ink);font-weight:600}
 .mail{font:600 15px/1 var(--serif);color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(181,67,15,.35);padding-bottom:3px;display:inline-block;margin-bottom:20px}
 footer{padding:20px 0 92px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--rule)}
 footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
-/* sticky */
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(247,243,234,0),rgba(247,243,234,.96) 40%)}
-.sticky a{display:block;max-width:640px;margin:0 auto;text-align:center;background:var(--ink);color:var(--paper);text-decoration:none;padding:14px;font:600 14px/1 var(--sans);border-radius:2px}
 .ar .en{display:none}
 body:not(.ar) .arn{display:none}
 @media (min-width:700px){body{font-size:18px}.col{max-width:680px}}
@@ -182,7 +183,7 @@ body:not(.ar) .arn{display:none}
         <dt><span class="en">Result</span><span class="arn">النتيجة</span></dt>
         <dd><span class="en">A working prototype and a full UI and architecture document.</span><span class="arn">نموذج أولي يعمل وملف تصميم ومعمارية كامل.</span></dd>
       </dl>
-      <figure>
+      <figure class="tall">
         <img src="img_odiva.jpg" alt="Odiva design document">
         <figcaption><span class="en"><b>Odiva design document.</b> Architecture, the split between the Flutter app and the FastAPI backend, and the journey from capture to result.</span><span class="arn"><b>ملف تصميم Odiva.</b> المعمارية وتقسيم العمل بين تطبيق فلاتر والخدمة الخلفية، ورحلة المستخدم من التصوير إلى النتيجة.</span></figcaption>
       </figure>
@@ -265,7 +266,6 @@ body:not(.ar) .arn{display:none}
   </footer>
 </div>
 
-<div class="sticky"><a href="#contact"><span class="en">Send me your problem</span><span class="arn">ابعتلي مشكلتك</span></a></div>
 
 <script>
 var btn=document.getElementById('langbtn'), body=document.body;
