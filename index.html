@@ -223,10 +223,11 @@ document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
       // lights
       scene.add(new THREE.HemisphereLight(0xdfe6ff,0x14141c,1.25));scene.add(new THREE.AmbientLight(0x3a3a55,0.5));
       const key=new THREE.DirectionalLight(0xfff2e2,1.9);key.position.set(3.5,5.5,2.2);scene.add(key);
-      const warm=new THREE.PointLight(0xffb27a,1.6,9,2);warm.position.set(-2.4,2.2,1.6);scene.add(warm);
+      const warm=new THREE.PointLight(0xffb27a,2.6,9,2);warm.position.set(-1.9,1.5,-.5);scene.add(warm);
+      const day=new THREE.PointLight(0xbfd4ff,1.4,10,2);day.position.set(1.9,1.9,-3.6);scene.add(day);
       // materials (cheap, no textures)
       const M=(c,r=.85)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:.05});
-      const floorM=M(0x2a2438), wallM=M(0x1b1b26), sofaM=M(0x4b3f7a), woodM=M(0x6b4a33), rugM=M(0x35284f), lightM=new THREE.MeshStandardMaterial({color:0xfff2d8,emissive:0xffd9a0,emissiveIntensity:1.4,roughness:.4});
+      const floorM=M(0x342c46), wallM=M(0x22222f), sofaM=M(0x4b3f7a), woodM=M(0x6b4a33), rugM=M(0x35284f), lightM=new THREE.MeshStandardMaterial({color:0xfff2d8,emissive:0xffd9a0,emissiveIntensity:1.4,roughness:.4});
       const box=(w,h,d,mat,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);scene.add(m);return m;};
       // room shell
       const floor=new THREE.Mesh(new THREE.PlaneGeometry(9,9),floorM);floor.rotation.x=-Math.PI/2;scene.add(floor);
@@ -315,7 +316,7 @@ document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
   }
   // start only when near the viewport, and never block first paint
   if('IntersectionObserver' in window){
-    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){start();io.disconnect();}}),{rootMargin:'300px'});
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){start();io.disconnect();}}),{rootMargin:'40px'});
     io.observe(wrap);
   }else{setTimeout(start,1200);}
   addEventListener('load',()=>setTimeout(()=>{if(!started)start();},2500));
